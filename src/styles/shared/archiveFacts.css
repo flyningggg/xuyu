@@ -1,0 +1,61 @@
+/*
+ * 详情和比较的返回路径采用相同样式。
+ * 分隔符由 CSS 补充，不改变链接文字。
+ */
+.breadcrumbs {
+  display: flex;
+  gap: 10px;
+  color: var(--muted);
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 0.89rem;
+}
+.breadcrumbs span:before {
+  content: '/';
+  margin-right: 10px;
+  color: #8992a1;
+}
+.breadcrumbs a:hover {
+  color: var(--blue);
+}
+.detail-modes {
+  max-width: max-content;
+  margin: 0 auto;
+  padding: 4px;
+  border-radius: 999px;
+  justify-content: center;
+}
+.detail-copy p {
+  margin-bottom: 12px;
+}
+/*
+ * 数字与单位在相同的资料网格内对齐。
+ * 视口变窄时通过断点重新分配列宽。
+ */
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 22px 0;
+  border-top: 1px solid var(--line);
+  gap: 0 22px;
+}
+.fact-grid div {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 5px;
+}
+.fact-grid span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.fact-grid strong,
+.comparison-data strong {
+  font-size: clamp(1.15rem, 2.25vw, 2rem);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.fact-grid small,
+.comparison-data small {
+  font-size: 0.7em;
+}

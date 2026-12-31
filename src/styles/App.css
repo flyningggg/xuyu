@@ -1,0 +1,23 @@
+/* 保持原有层叠次序，先加载基础规则，再覆盖断点和暗场。 */
+/* 这些导入构成全局级联顺序，不能按文件名字母排序。 */
+@import './shared/base.css';
+@import './SiteHeader.css';
+@import './shared/layout.css';
+/* 首页先定义共用的滑杆轨道和滑块，尺度页再补读数和定位。 */
+@import './HomeView.css';
+@import './SolarView.css';
+@import './ScaleView.css';
+@import './ArchiveView.css';
+/* 详情与比较共用导航路径、数据单位和数字字重。 */
+@import './shared/archiveFacts.css';
+@import './CompareView.css';
+@import './shared/reading.css';
+/* 公共断点依赖上面的基础网格尺寸，后面的专用控件保留自己的断点。 */
+@import './shared/breakpoints.css';
+@import './LightJourney.css';
+@import './shared/controls.css';
+@import './shared/accessibility.css';
+@import './shared/night.css';
+@import './DetailView.css';
+/* 反馈规则最后加载，避免暗场的默认颜色遮住聚焦和选中态。 */
+@import './shared/feedback.css';

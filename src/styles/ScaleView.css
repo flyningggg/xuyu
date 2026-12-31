@@ -1,0 +1,146 @@
+/*
+ * 左侧读数和右侧星空是同一尺度的两种呈现。
+ * 视觉位置由此处布局，镜头的进度来自统一的尺度控制器。
+ */
+.scale-feature {
+  display: grid;
+  grid-template-columns: 0.47fr 1fr;
+  align-items: center;
+}
+/* 画布列可缩小到网格分给它的实际宽度，避免后备像素尺寸撑宽页面。 */
+.scale-art {
+  height: clamp(390px, 56vh, 620px);
+  min-width: 0;
+  position: relative;
+}
+/* 说明共用一层网格，容器按最长内容预留高度，切换时标尺不随文字跳动。 */
+.scale-copy {
+  display: grid;
+  align-items: start;
+  min-width: 0;
+}
+@media (min-width: 761px) {
+  /* 吸顶位置跟随当前导航栏高度，连贯滚动时标题不会滑入导航下方。 */
+  .opening-sequence .scale-copy {
+    position: sticky;
+    top: calc(var(--header-height) + 14px);
+  }
+}
+/*
+ * 不同参照说明在相同区域切换。
+ * 未选中的面板还会由模板移出焦点顺序和辅助阅读树。
+ */
+/* 隐藏项先淡出再切换可见性，同时释放指针事件，避免透明链接拦截点击。 */
+.scale-stop {
+  grid-area: 1/1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.11s,
+    transform 0.15s,
+    visibility 0s 0.12s;
+}
+/* 新说明稍晚显现，旧说明仍在退出时也能由当前项接收操作。 */
+.scale-stop.current {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    opacity 0.18s 0.09s,
+    transform 0.21s 0.07s;
+}
+/*
+ * 缩放按钮只在尺度阶段就位后出现。
+ * 工具需要接收点击，画布其余部分仍可拖动。
+ */
+.scale-tools {
+  position: absolute;
+  z-index: 1;
+  bottom: 8px;
+  right: 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+/* 工具层其余区域允许拖动画布，只有按钮组恢复指针命中。 */
+.scale-buttons {
+  display: flex;
+  border-radius: 24px;
+  background: rgba(250, 250, 248, 0.84);
+  border: 1px solid var(--line);
+  pointer-events: auto;
+  align-items: center;
+  backdrop-filter: blur(12px);
+}
+.scale-buttons button {
+  width: 38px;
+  height: 38px;
+  line-height: 1;
+  border-radius: 50%;
+  font-size: 21px;
+  color: var(--muted);
+}
+/* 到达尺度端点的禁用按钮保持静态，避免仍然暗示可以继续缩放。 */
+.scale-buttons button:hover:enabled {
+  background: var(--tint);
+  color: var(--blue);
+}
+/* 窄屏先压缩标题和辅助入口的间隔，为缩放区域保留可用高度。 */
+@media (max-width: 450px) {
+  .scale-page .page-head {
+    gap: 6px;
+  }
+  .scale-page .page-head .light-button {
+    padding: 0 11px;
+    font-size: 0.83rem;
+  }
+  .scale-page .page-head .chapter-title {
+    font-size: clamp(1.68rem, 8.4vw, 2.45rem);
+  }
+}
+/* 触屏设备即使横屏也扩大命中面积，不单独依赖视口宽度判断。 */
+@media (pointer: coarse), (max-width: 760px) {
+  .scale-buttons button {
+    height: 42px;
+    width: 42px;
+  }
+  .scale-tools {
+    bottom: 0;
+  }
+}
+.scale-copy h2 {
+  font-size: clamp(3.2rem, 6.5vw, 6.5rem);
+}
+.scale-copy p {
+  margin: 18px 0 20px;
+}
+.scale-ruler {
+  padding: 0 8px;
+  margin-top: -2px;
+}
+/*
+ * 指数读数与下方离散参照点分开排版。
+ * 用户可以停在任意两个参照物之间。
+ */
+/* 指数按小数连续更新，使用等宽数字可稳定居中读数的左右边界。 */
+.scale-reading {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  font-size: 0.91rem;
+  color: var(--muted);
+}
+.scale-reading b {
+  color: var(--blue);
+  padding-left: 7px;
+}
+/* 各档位按钮放在标尺下方，与覆盖画布的加减按钮分开响应。 */
+.scale-chapters {
+  justify-content: center;
+  margin-top: 21px;
+}

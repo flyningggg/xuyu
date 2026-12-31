@@ -1,0 +1,264 @@
+/*
+ * 中等宽度先压缩导航和内容布局。
+ * 这里的排列变化会通过尺寸观察器同步到画布。
+ */
+@media (max-width: 900px) {
+  .nav {
+    gap: 15px;
+  }
+  .brand {
+    gap: 10px;
+  }
+  .header-cta {
+    display: none;
+  }
+  .home-art {
+    margin-right: 0;
+    height: 520px;
+  }
+  .home-hero {
+    min-height: 540px;
+  }
+  .home-coordinate {
+    left: 4%;
+  }
+  .solar-view {
+    grid-template-columns: 1fr 205px;
+  }
+  .planet-card {
+    padding: 14px;
+  }
+  .planet-select button {
+    padding: 6px 10px;
+  }
+  .solar-art {
+    height: 480px;
+  }
+  .comparison {
+    gap: 60px;
+  }
+}
+/*
+ * 窄屏重新分配展示区域和控制区的位置。
+ * 各章节的锚点仍由原来的元素承担。
+ */
+@media (max-width: 650px) {
+  :root {
+    --header-height: 87px;
+  }
+  .header {
+    height: var(--header-height);
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 13px;
+  }
+  .brand {
+    font-size: 1.04rem;
+  }
+  .brand-icon {
+    width: 34px;
+    height: 13px;
+  }
+  .nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    height: 45px;
+  }
+  .nav-link {
+    font-size: 0.85rem;
+  }
+  .nav-link.active::after {
+    bottom: 4px;
+  }
+  .menu {
+    top: 40px;
+    left: 0;
+    right: auto;
+  }
+  .page {
+    padding-top: 21px;
+  }
+  .page-head {
+    flex-wrap: wrap;
+  }
+  .page-head :is(h1, .chapter-title) small {
+    margin-left: 5px;
+  }
+  .home {
+    min-height: calc(100svh - 87px);
+    padding: 39px var(--pad) 26px;
+  }
+  .home-hero {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: clamp(16px, 4svh, 42px);
+    min-height: 0;
+  }
+  .hero-copy {
+    padding: 0;
+    text-align: center;
+  }
+  .page .hero-copy :is(h1, h2) {
+    font-size: clamp(1.125rem, 5vw, 1.5rem);
+    letter-spacing: 0.085em;
+  }
+  .home-art {
+    height: clamp(240px, 40vh, 370px);
+  }
+  .home-coordinate {
+    font-size: 11px;
+    top: 51%;
+    left: 2%;
+  }
+  .solar-view,
+  .scale-feature {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .solar-art {
+    height: 300px;
+    margin: 0;
+  }
+  .planet-card .planet-thumb {
+    display: none;
+  }
+  .planet-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+  .planet-card .quick-facts {
+    grid-column: 1/-1;
+    margin: 2px 0 5px;
+  }
+  .control-dock {
+    margin: 16px 0 0;
+    width: 100%;
+    padding: 8px 10px;
+  }
+  .solar-controls {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .solar-controls input {
+    width: 27%;
+    flex: 1;
+  }
+  .solar-controls .plain-link {
+    font-size: 0.82rem;
+  }
+  .scale-art {
+    height: 320px;
+  }
+  .scale-copy h2 {
+    font-size: 3rem;
+  }
+  .scale-copy p {
+    margin: 12px 0;
+  }
+  .scale-chapters {
+    justify-content: flex-start;
+  }
+  .archive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+  }
+  .archive-passage {
+    --gallery-height: clamp(475px, calc(100svh - var(--header-height) - 18px), 650px);
+    --gallery-dwell: clamp(310px, 52svh, 490px);
+  }
+  .archive-stage-head .light-button {
+    padding: 0 11px;
+    font-size: 0.83rem;
+  }
+  .archive-featured {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 8px;
+    padding: 7px 0 15px;
+  }
+  .archive-feature,
+  .archive-feature:nth-child(n) {
+    grid-template-columns: minmax(82px, 0.72fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: center;
+    margin: 0;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 18px;
+  }
+  .archive-feature-image {
+    height: clamp(111px, 16svh, 147px);
+  }
+  .archive-feature-copy h3 {
+    font-size: 1.19rem;
+    margin: 1px 0 4px;
+  }
+  .exhibit-image {
+    height: 150px;
+  }
+  .detail-copy {
+    margin-top: 10px;
+  }
+  .comparison {
+    gap: 17px;
+  }
+  .comparison-art {
+    height: 200px;
+  }
+  .ratio {
+    top: 25%;
+    background: rgba(250, 249, 248, 0.92);
+    padding: 5px;
+    border-radius: 13px;
+  }
+  .ratio span {
+    font-size: 0.72rem;
+  }
+  .timeline {
+    margin-top: 12px;
+  }
+  .era-bar {
+    gap: 0;
+  }
+  .era-bar button {
+    font-size: 0.74rem;
+    padding: 7px 9px;
+  }
+  .rail {
+    --event-width: 131px;
+  }
+}
+/*
+ * 横屏或较矮窗口优先保留控制区的可达性。
+ * 只依据高度调整，避免影响普通桌面构图。
+ */
+@media (max-height: 520px) {
+  .archive-stage {
+    position: relative;
+    top: auto;
+  }
+  .archive-passage {
+    --gallery-dwell: 18px;
+  }
+}
+@media (max-width: 650px) and (prefers-reduced-motion: reduce) {
+  .archive-passage {
+    --gallery-dwell: 22px;
+  }
+}
+/*
+ * 低动效偏好同时作用于样式和脚本。
+ * 样式处理过渡时长，脚本负责选择静态画面与直接定位。
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,147 @@
+/*
+ * 两侧选择框与下方比较画面对齐。
+ * 保留中间位置供交换按钮使用。
+ */
+.pair-select {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  margin: 8px 0;
+}
+/* 长名称受所在列宽约束，交换按钮由中间的固定列独立承载。 */
+.pair-select select {
+  width: min(100%, 175px);
+}
+/* 此处只表达忙碌状态，重复交换请求由比较逻辑拦截。 */
+.pair-select .icon-button[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+/* 两栏等宽且可以收缩，隔离层叠上下文使交错动画不会遮盖站点导航。 */
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 90px;
+  position: relative;
+  text-align: center;
+  isolation: isolate;
+}
+/*
+ * 画面和对应读数放在同一移动单元中。
+ * 交换动画直接移动这一层，数值无需另算位移。
+ */
+.comparison-item {
+  position: relative;
+  min-width: 0;
+}
+/*
+ * 交错换位时由动画暂时控制面板位置。
+ * 完成后数据和组件键同时交换，再撤销临时变换。
+ */
+.comparison.is-swapping .comparison-item:first-child {
+  z-index: 1;
+}
+/*
+ * 从详情进入比较页时延后显示另一侧。
+ * 漂移方向取决于主天体所在槽位。
+ */
+.comparison-partner {
+  opacity: var(--compare-reveal, 1);
+  transform: translateX(var(--compare-drift, 0px));
+}
+.compare-page :is(.ratio, .comparison-note) {
+  opacity: var(--compare-reveal, 1);
+}
+/* 移动时暂隐中央倍数，避免读者将上一次计算结果误认为新对象的比例。 */
+.compare-page .comparison:is(.is-swapping, .is-morphing) .ratio {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+/* 两侧共用同一高度和垂直中心，直径差异由内部画布尺寸体现。 */
+.comparison-art {
+  position: relative;
+  height: clamp(225px, 49vh, 510px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+/* 极小天体仍保留最小画布尺寸，精确数值由图下读数给出。 */
+.comparison-art > div {
+  min-width: 4px;
+  min-height: 4px;
+}
+/* 换天体时短暂覆盖当前槽位，透明层不参与命中或左右列的尺寸计算。 */
+.comparison-morph {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/*
+ * 当两颗天体大小相差过大时用数值条表示比例。
+ * 图形可读性和实际读数分别处理。
+ */
+.comparison-bars {
+  height: 5px;
+  background: #e4e8f1;
+  border-radius: 99px;
+  margin: 14px auto 0;
+  max-width: 68%;
+}
+/* 隐藏比例条时保留行高，避免读数在不同指标间上下移动。 */
+.comparison-bars-hidden {
+  visibility: hidden;
+}
+.comparison-bars div {
+  height: 100%;
+  border-radius: 99px;
+}
+.comparison-data {
+  margin: 16px 0;
+  color: var(--muted);
+  display: grid;
+  gap: 6px;
+}
+.comparison-name {
+  font-size: clamp(1.08rem, 1.8vw, 1.55rem);
+  color: var(--ink);
+}
+/*
+ * 读数和图像一起更新。
+ * 变化期间的透明度取决于当前一侧的粒子进度。
+ */
+/* 数字和单位沿文字基线对齐，空间不足时允许它们自然换行。 */
+.comparison-reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 9px;
+}
+.comparison-data strong {
+  color: var(--ink);
+}
+/* 中央标注脱离网格流，不参与两栏之间的位移距离计算。 */
+.ratio {
+  position: absolute;
+  left: 50%;
+  top: 37%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 7px;
+  max-width: 112px;
+  pointer-events: none;
+}
+.ratio strong {
+  font-size: clamp(1.2rem, 2.6vw, 2.1rem);
+  font-weight: 500;
+}
+.ratio span,
+.comparison-note {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.comparison-note {
+  text-align: center;
+}

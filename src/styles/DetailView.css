@@ -1,0 +1,280 @@
+.nav-tools.icon-only {
+  width: 38px;
+}
+/*
+ * 详情页导航保留与正文返回动作对应的入口。
+ * 这一组覆盖仅用于详情路由，避免影响主线的章节状态。
+ */
+.header.archive-header {
+  border-color: transparent;
+  background: var(--paper);
+}
+.archive-header .nav-link.active {
+  color: var(--ink);
+}
+.archive-header .nav-link.active::after {
+  width: 100%;
+  height: 2px;
+}
+/*
+ * 推荐区的名称和短标识需要与详情标题衔接。
+ * 此处更改文字排版，卡片几何仍由档案样式负责。
+ */
+.archive-feature-copy {
+  text-align: center;
+}
+.archive-feature-copy .mono {
+  font-size: 0.73rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.archive-feature:hover h3 {
+  color: var(--blue);
+}
+.archive-feature-copy h3 {
+  font-weight: 400;
+}
+.scroll-guide {
+  line-height: 0;
+}
+@media (min-width: 901px) {
+  .archive-header .nav {
+    gap: clamp(30px, 3.15vw, 58px);
+  }
+  .archive-header .nav-link {
+    font-size: clamp(1rem, 1.22vw, 1.3rem);
+  }
+}
+@media (max-width: 650px) {
+  .archive-feature-copy {
+    text-align: left;
+  }
+  .archive-feature-copy .mono {
+    font-size: 0.67rem;
+  }
+  .archive-feature .archive-feature-copy h3 {
+    font-size: 1.38rem;
+  }
+}
+/*
+ * 独立档案从大幅特写进入完整资料。
+ * 画面位置由连续的封面权重决定，主体结构在滚动时保持挂载。
+ */
+.detail-page {
+  --scene-height: calc(100svh - var(--header-height));
+  --indent: 7.35vw;
+}
+.detail-sequence {
+  position: relative;
+  isolation: isolate;
+}
+/*
+ * 封面展示区的实测高度作为滚动归一化分母。
+ * 这里改变高度会同时改变特写收起的距离。
+ */
+.portrait-stage {
+  position: sticky;
+  top: var(--header-height);
+  height: var(--scene-height);
+  margin-bottom: calc(-1 * var(--scene-height));
+  overflow: clip;
+}
+/*
+ * 球体与内部结构使用同一绘图区域。
+ * 切换轨道或剖面时保留稳定的操作空间。
+ */
+.detail-art {
+  position: absolute;
+  inset: 0;
+}
+.detail-art.detail-study {
+  inset: 9% 2% 9% 46%;
+}
+/*
+ * 首屏名称、摘要和向下入口位于粒子画面前方。
+ * 封面淡出后由下方的资料正文接管阅读。
+ */
+.portrait-intro {
+  position: relative;
+  height: var(--scene-height);
+  padding: calc(var(--scene-height) * 0.205) 0 0 var(--indent);
+  pointer-events: none;
+}
+.portrait-label {
+  font-size: clamp(0.8rem, 1.15vw, 1.33rem);
+  letter-spacing: 0.15em;
+  color: #353840;
+}
+.portrait-label span {
+  margin-inline: 0.68em;
+}
+.portrait-intro h1 {
+  font-size: clamp(4rem, 7.72vw, 10.5rem);
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  margin: 0.14em 0 0.31em -0.055em;
+  width: max-content;
+}
+.portrait-intro h1.long {
+  font-size: clamp(2.8rem, 5.2vw, 8.25rem);
+  margin: 0.27em 0 0.45em -0.04em;
+}
+.portrait-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.39em;
+  pointer-events: auto;
+  font-size: clamp(1rem, 1.42vw, 1.65rem);
+  letter-spacing: 0.05em;
+  color: #315bfa;
+  font-weight: 500;
+  min-height: 44px;
+  padding: 0;
+}
+.portrait-action::after {
+  content: '';
+  height: 0.87em;
+  width: 0.87em;
+  background: currentColor;
+  clip-path: polygon(2% 91%, 80% 13%, 21% 13%, 21% 0, 100% 0, 100% 79%, 87% 79%, 87% 22%, 10% 100%);
+  transition: transform 0.2s;
+}
+.portrait-action:hover::after {
+  transform: translate(2px, -2px);
+}
+/*
+ * 资料区同时是键盘跳转与滚动定位目标。
+ * 聚焦时保留标题可见，避免固定导航遮挡。
+ */
+.detail-sheet {
+  position: relative;
+  min-height: var(--scene-height);
+  padding: 42px var(--indent);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  scroll-margin-top: var(--header-height);
+}
+.detail-copy {
+  width: 43%;
+  margin: 0;
+  pointer-events: auto;
+}
+.detail-copy .breadcrumbs {
+  font-size: clamp(1rem, 1.4vw, 1.45rem);
+  margin-bottom: 24px;
+}
+.detail-copy .breadcrumbs span {
+  color: var(--ink);
+}
+.detail-copy .detail-modes {
+  margin: 0;
+}
+.detail-copy .fact-grid strong {
+  font-size: clamp(0.96rem, 1.55vw, 1.88rem);
+}
+.detail-copy .actions {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.detail-sheet:not(:focus-visible) {
+  outline: none;
+}
+.detail-copy {
+  position: relative;
+  isolation: isolate;
+}
+.detail-copy::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--paper);
+  box-shadow: 0 0 24px 10px var(--paper);
+  border-radius: 22px;
+}
+/*
+ * 补充资料与任务来源跟随主体之后排列。
+ * 留白与首屏资料区分开控制，长内容可自然延伸。
+ */
+.detail-notes.page {
+  padding: 0 var(--indent) 36px;
+  max-width: none;
+}
+.detail-notes .notes {
+  margin-top: 0;
+}
+@media (max-width: 1050px) and (min-width: 741px) {
+  .detail-page {
+    --indent: 5vw;
+  }
+  .detail-copy {
+    width: 47%;
+  }
+  .detail-copy .detail-modes button {
+    padding: 8px;
+  }
+  .detail-copy .fact-grid {
+    gap: 0 10px;
+  }
+  .detail-copy .fact-grid strong {
+    font-size: 1.47vw;
+  }
+}
+@media (max-width: 740px) {
+  .detail-page {
+    --indent: 7vw;
+  }
+  .portrait-intro {
+    padding-top: calc(var(--scene-height) * 0.088);
+  }
+  .portrait-intro h1 {
+    font-size: min(16.6vw, 10svh);
+    margin: 0.18em 0 0.16em -0.045em;
+  }
+  .portrait-intro h1.long {
+    font-size: min(12.2vw, 8.5svh);
+  }
+  .portrait-label {
+    font-size: 0.76rem;
+  }
+  .detail-art.detail-study {
+    inset: 0 2% auto;
+    height: min(46%, 370px);
+  }
+  .detail-sheet {
+    padding-top: min(calc(var(--scene-height) * 0.46), 370px);
+    align-items: flex-start;
+  }
+  .detail-copy {
+    width: 100%;
+  }
+  .detail-copy .breadcrumbs {
+    margin-bottom: 15px;
+  }
+  .detail-copy .fact-grid strong {
+    font-size: clamp(0.87rem, 3.9vw, 1.24rem);
+  }
+  .detail-copy .fact-grid {
+    gap: 0 10px;
+    margin: 16px 0 22px;
+  }
+  .detail-copy .fact-grid div {
+    padding: 10px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-action::after {
+    transition: none;
+  }
+}
+.portrait-down::after {
+  transform: rotate(135deg);
+  width: 0.76em;
+  height: 0.76em;
+}
+.portrait-down:hover::after {
+  transform: translateY(2px) rotate(135deg);
+}

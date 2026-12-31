@@ -1,0 +1,138 @@
+/*
+ * 首屏为题句和日蚀画面预留共同高度。
+ * 底部标尺属于这一章，随页面滚动一起离开。
+ */
+.home {
+  padding-top: 0;
+  min-height: calc(100svh - 72px);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding-bottom: 41px;
+}
+/*
+ * 文字与图形采用两块布局区域。
+ * 粒子画布读取右侧区域的位置，不在这一层重复创建。
+ */
+.home-hero {
+  display: grid;
+  grid-template-columns: 0.98fr 1.22fr;
+  align-items: center;
+  min-height: 525px;
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 0 0 12px 8%;
+}
+.page .hero-copy :is(h1, h2) {
+  font-size: clamp(1.25rem, 2.15vw, 2.125rem);
+  font-weight: 300;
+  line-height: 1.8;
+  letter-spacing: 0.105em;
+  color: #686c73;
+  text-wrap: balance;
+}
+/* 题句按分句换行，窄屏保留单个分句的完整性。 */
+.hero-copy :is(h1, h2) span {
+  white-space: nowrap;
+}
+.hero-link {
+  font-size: 1.04rem;
+  color: #11151d;
+}
+/* 高度随视口改变，边界值同时约束开篇画布的测量区域。 */
+.home-art {
+  height: clamp(500px, 69vh, 760px);
+  position: relative;
+  margin-right: -13px;
+}
+/*
+ * 天文单位标注靠近粒子球左侧。
+ * 坐标线只作视觉指向，数值由首页滑块给出。
+ */
+.home-coordinate {
+  position: absolute;
+  left: 8%;
+  top: 48%;
+  font-size: 13px;
+  color: #43516a;
+  pointer-events: none;
+}
+/* 引线与坐标文字处于同一行内格式上下文，字号变化时仍与读数居中。 */
+.home-coordinate::after {
+  content: '';
+  display: inline-block;
+  width: 26px;
+  margin-left: 7px;
+  border-bottom: 1px solid #9ca8bd;
+  vertical-align: middle;
+}
+/*
+ * 首页与尺度章节都使用原生范围输入。
+ * 刻度作为装饰层绘制，点击和键盘操作交给输入框。
+ */
+.home-ruler {
+  padding: 0 11px;
+}
+/* 输入框本身保留较高的可点击范围，细轨道通过下方伪元素绘制。 */
+.ruler-input,
+.scale-ruler input {
+  appearance: none;
+  height: 23px;
+  background: transparent;
+  margin: 0;
+  display: block;
+}
+/* 不同引擎的私有伪元素分开声明，避免不认识的选择器让整组规则失效。 */
+.ruler-input::-webkit-slider-runnable-track,
+.scale-ruler input::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--line);
+}
+.ruler-input::-moz-range-track,
+.scale-ruler input::-moz-range-track {
+  height: 1px;
+  background: var(--line);
+}
+/* WebKit 按轨道上边缘放置滑块，向上补偿滑块与轨道高度差的一半。 */
+.ruler-input::-webkit-slider-thumb,
+.scale-ruler input::-webkit-slider-thumb {
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  margin-top: -4.5px;
+}
+/* Firefox 已按轨道居中，清除默认边框即可维持相同的十像素直径。 */
+.ruler-input::-moz-range-thumb,
+.scale-ruler input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 0;
+}
+/*
+ * 按数字标签的位置绘制主刻度。
+ * 首页的次刻度由 controls 中的重复渐变补充。
+ */
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: clamp(0.67rem, 1vw, 0.84rem);
+  white-space: nowrap;
+}
+.ticks span {
+  position: relative;
+  padding-top: 4px;
+}
+.ticks span:before {
+  content: '';
+  height: 5px;
+  border-left: 1px solid var(--line);
+  position: absolute;
+  top: -5px;
+  left: 50%;
+}

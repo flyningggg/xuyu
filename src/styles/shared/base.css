@@ -1,0 +1,197 @@
+/*
+ * 全站排版和颜色的默认值。
+ * 导航高度也参与章节落点的测量，窄屏在断点规则中覆盖。
+ */
+:root {
+  font-family: 'MiSans', 'HarmonyOS Sans SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  color: #101318;
+  background: #faf9f8;
+  --ink: #101318;
+  --muted: #536076;
+  --blue: #3458df;
+  --tint: #e9ecff;
+  --line: rgba(30, 48, 79, 0.14);
+  --paper: #faf9f8;
+  --pad: clamp(20px, 4.3vw, 76px);
+  --header-height: 72px;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+/*
+ * 正文、按钮和表单沿用同一套字体。
+ * 图表中的可变数字另用等宽字体对齐。
+ */
+body {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a,
+select,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+}
+/*
+ * 禁用态既影响视觉，也由原生 disabled 属性阻止交互。
+ * 不要只降低透明度而仍保留点击区域。
+ */
+button:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+h1,
+h2,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.13;
+}
+p {
+  line-height: 1.75;
+  color: var(--muted);
+}
+/*
+ * 统一搜索输入框和原生下拉框的基础外观。
+ * 输入法和键盘行为仍由实际的表单元素处理。
+ */
+input[type='search'],
+select {
+  background-color: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  min-height: 42px;
+  color: var(--ink);
+  padding: 0 16px;
+}
+input[type='search'] {
+  width: clamp(150px, 26vw, 340px);
+}
+select {
+  appearance: none;
+  padding-right: 34px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 15px) center,
+    calc(100% - 10px) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+input[type='range'] {
+  width: 100%;
+  cursor: ew-resize;
+  accent-color: var(--blue);
+}
+/*
+ * 刻度、年份和物理读数使用独立字体栈。
+ * 等宽数字可以减少动态切换读数时的横向跳动。
+ */
+.mono {
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+/*
+ * 将导航固定在视口内，避免聚焦链接时滚动容器尝试将吸顶元素居中，
+ * 否则阅读位置会在点击提交之前短暂退回上一章。
+ * 根节点预留和导航等高的空间，保持首屏、各章、详情的原有纵坐标。
+ * 章节测量使用该元素的实际高度，避免固定像素偏移。
+ */
+#app {
+  padding-top: var(--header-height);
+}
+.header {
+  height: var(--header-height);
+  padding: 0 var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  gap: 18px;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  background: rgba(250, 249, 248, 0.96);
+}
+/*
+ * 跨章转场单独覆盖正文。
+ * 遮罩负责淡出旧页面，粒子所在画布保持自身透明度。
+ */
+.chapter-flight {
+  position: fixed;
+  inset: var(--header-height) 0 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.chapter-flight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  opacity: var(--chapter-veil);
+}
+.chapter-flight .particle {
+  position: relative;
+}
+/*
+ * 天体飞行使用视口坐标，与卡片和详情中读取的矩形对应。
+ * 移动时不能把这个容器放入带变换的祖先节点。
+ */
+.body-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.body-flight::before {
+  content: '';
+  position: absolute;
+  inset: var(--header-height) 0 0;
+  background: var(--paper);
+  opacity: var(--body-veil);
+}
+.body-flight .particle {
+  position: relative;
+}
+/*
+ * 过渡接管期间暂时隐藏下方的原始粒子。
+ * 画布仍占据空间，方便下一帧测量目标的位置。
+ */
+.body-art-hidden > .particle {
+  opacity: 0;
+}
+.opening-sequence .solar-page.is-locating :is(.planet-card, .control-dock) {
+  opacity: 0;
+}

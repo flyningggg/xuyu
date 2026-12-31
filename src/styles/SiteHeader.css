@@ -1,0 +1,194 @@
+/*
+ * 站名和轨道记号组成一个可点击的首页入口。
+ * 装饰性节点随标志定位，不参与导航次序。
+ */
+.brand {
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 1.23rem;
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: 0.13em;
+}
+.brand-icon {
+  width: 39px;
+  height: 15px;
+  border: 1.25px solid currentColor;
+  border-radius: 50%;
+  transform: rotate(-26deg);
+  position: relative;
+  display: inline-block;
+}
+.brand-icon::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  left: 65%;
+  top: -3px;
+}
+/*
+ * 各章节入口与右侧工具使用相同的垂直基线。
+ * 窄屏再按可用空间压缩间距。
+ */
+.nav {
+  display: flex;
+  gap: clamp(14px, 3vw, 48px);
+  align-items: center;
+  height: 100%;
+}
+.nav-link {
+  display: inline-flex;
+  font-size: 0.95rem;
+  align-items: center;
+  height: 100%;
+  position: relative;
+  white-space: nowrap;
+  padding: 2px 0 0;
+  gap: 8px;
+}
+.nav-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 158px;
+}
+@media (max-width: 900px) {
+  .nav-tools {
+    width: 38px;
+  }
+}
+@media (max-width: 650px) {
+  .nav-tools {
+    display: contents;
+  }
+}
+.nav-link:hover,
+.plain-link:hover {
+  color: var(--blue);
+}
+/*
+ * 当前章节标记由实际阅读位置驱动。
+ * 使用伪元素绘制，不改变导航项的测量宽度。
+ */
+/* 当前章节的标记独立于文字排版，切换时不会改变导航项宽度。 */
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  background: var(--blue);
+  width: 24px;
+  height: 1.5px;
+  bottom: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+/* 箭头沿用当前文字颜色，悬停和暗场时无需单独切换图标。 */
+.chevron {
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg) translateY(-2px);
+}
+/*
+ * 探索菜单相对触发按钮定位。
+ * 展开列表时不应改变导航栏高度或推动下方章节。
+ */
+/* 下拉菜单相对触发项定位，避免页面滚动时脱离导航。 */
+.explore-menu {
+  position: relative;
+  height: 100%;
+}
+.menu {
+  position: absolute;
+  min-width: 138px;
+  top: 62px;
+  right: -16px;
+  padding: 8px;
+  border-radius: 16px;
+}
+/* 路由链接和执行动作的按钮共享整行点击区域，保留各自的原生语义。 */
+.menu :is(a, button) {
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.menu :is(a, button):hover {
+  background: var(--tint);
+  color: var(--blue);
+}
+/*
+ * 资料来源使用原生模态框。
+ * 背景遮罩与内容区域单独设置，关闭操作由浏览器与组件共同处理。
+ */
+/* 资料对话框限制在可视区域内，长内容在弹窗内部滚动。 */
+.sources {
+  padding: 0;
+  max-height: 80svh;
+  width: min(91vw, 550px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overscroll-behavior: contain;
+  box-shadow: 0 12px 48px rgba(15, 23, 42, 0.1);
+}
+/* 背景遮罩由原生对话框负责，关闭时和弹层一起退出。 */
+.sources::backdrop {
+  background: rgba(19, 28, 48, 0.18);
+}
+/*
+ * 长链接和资料条目放入可滚动内容区。
+ * 保持对话框本身在可见范围内。
+ */
+.sources-body {
+  padding: clamp(18px, 4vw, 30px);
+}
+.sources header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.sources h2 {
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+.sources header button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.sources header button:hover {
+  background: var(--tint);
+}
+/* 只在相邻两项之间画分隔线，首项与标题之间保留空白。 */
+.sources details + details {
+  border-top: 1px solid var(--line);
+}
+.sources summary {
+  cursor: pointer;
+  padding: 15px 0;
+}
+.sources summary::marker {
+  font-size: 0.75em;
+  color: var(--muted);
+}
+.sources p {
+  margin-bottom: 12px;
+  font-size: 0.93rem;
+}
+/* 下划线使资料链接即使在颜色对比降低时也能和正文区分。 */
+.sources p a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--blue);
+}

@@ -1,0 +1,175 @@
+/* 暗场只覆盖当前画面。滚动、点击和键盘导航都沿用原来的页面结构。 */
+/*
+ * 暗场通过局部变量覆盖主线底色和前景色。
+ * 离开月球或旅行者任务后恢复原有页面色板。
+ */
+.in-night {
+  color-scheme: dark;
+  --paper: #070b12;
+  --ink: #f3f5f9;
+  --muted: #b4bfce;
+  --line: rgb(176 199 231 / 0.18);
+  --tint: #1b2b44;
+  --blue: #aacbff;
+  color: var(--ink);
+}
+/*
+ * 固定导航位于主线容器之外。
+ * 需要单独接收暗场状态，否则顶部会残留浅色区域。
+ */
+.header.in-night {
+  background: rgb(7 11 18 / 0.97);
+}
+.header.in-night .nav-link.active,
+.header.in-night .find-head input {
+  color: var(--blue);
+}
+.header.in-night li[aria-selected='true'] {
+  background: var(--tint);
+  color: var(--ink);
+}
+.in-night :is(.plain-link, .story-details, .story-links a, .mission-scene button, .mission-meta time) {
+  color: #a8c8ff;
+}
+.in-night .plain-link:hover {
+  color: #e8f2ff;
+}
+.in-night .glass {
+  background: rgba(17, 25, 38, 0.76);
+  border-color: rgb(194 215 246 / 0.15);
+  box-shadow: none;
+}
+.in-night .light-button,
+.in-night .lunar-filter {
+  border-color: rgb(190 208 238 / 0.24);
+  color: #e2ebf9;
+  background: rgb(170 204 255 / 0.04);
+}
+.in-night :is(.light-button, .lunar-filter, .segment button, .era-bar button):hover:not(:disabled),
+.in-night .solar-overview {
+  background: var(--tint);
+  color: var(--blue);
+}
+.in-night .solar-page::before {
+  opacity: 0;
+}
+.in-night .solar-controls select {
+  background-image: linear-gradient(45deg, transparent 50%, #abbdda 50%), linear-gradient(135deg, #abbdda 50%, transparent 50%);
+}
+.in-night .control-dock input {
+  accent-color: #afceff;
+}
+.in-night .rail-inner::before {
+  background: #2a3444;
+}
+.in-night .rail-inner::after {
+  background: #5978a1;
+}
+.in-night .event:not(.on) .node {
+  border-color: #75819a;
+}
+.in-night .story-stream::before {
+  background: linear-gradient(#364253 79%, transparent);
+}
+.in-night .story-entry::before {
+  background: #59667b;
+}
+.in-night .story-entry.current::before,
+.in-night .event.on .node {
+  background: var(--blue);
+  border-color: var(--paper);
+  box-shadow: 0 0 0 5px #1b2a41;
+}
+.in-night .mission-scene small {
+  color: #96a5bb;
+}
+.in-night .story-entry:not(.current):not(:focus-within):not(:hover) {
+  opacity: 0.42;
+}
+.in-night .story-visual {
+  background: none;
+}
+.in-night .planet-thumb .particle {
+  filter: brightness(1.42);
+}
+@media (max-width: 720px) {
+  .in-night .history-story .story-visual {
+    background: var(--paper);
+  }
+  .in-night .history-story .story-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse at 50% 50%, #111927, transparent 71%);
+    animation: sky-color 0.75s both;
+  }
+}
+@keyframes sky-color {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .in-night .history-story .story-visual::before {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header,
+  .continuous-journey {
+    transition:
+      color 0.26s ease 0.05s,
+      background-color 0.45s ease,
+      border-color 0.45s ease;
+  }
+  .header.in-night,
+  .continuous-journey.in-night {
+    transition-duration: 0.36s, 0.78s, 0.78s;
+    transition-delay: 0.13s, 0s, 0s;
+  }
+  /* 卡片和正文跟随暗场渐变，按钮另用短时反馈，切换主题时保留原节奏。 */
+  .header .menu,
+  .solar-page :is(.glass, small, .eyebrow, dt),
+  .history-page :is(.mission-meta, time, .story-entry p, figcaption, figcaption small) {
+    transition:
+      color 0.4s ease,
+      background-color 0.48s ease,
+      border-color 0.48s ease;
+  }
+  .header :is(.nav-link, .search-toggle),
+  .solar-page :is(.light-button, .plain-link),
+  .history-page :is(.event, .story-details, .lunar-filter, .mission-scene button) {
+    transition:
+      color 120ms ease-out,
+      background-color 120ms ease-out,
+      border-color 120ms ease-out,
+      scale 120ms ease-out;
+  }
+  .history-page :is(.timeline, .story-visual),
+  .history-page .timeline::before {
+    transition:
+      background-color 0.45s cubic-bezier(0.35, 0, 0.3, 1),
+      border-color 0.45s;
+  }
+  .in-night .history-page :is(.timeline, .story-visual),
+  .in-night .history-page .timeline::before {
+    transition-duration: 0.78s;
+  }
+  .in-night .solar-page::before {
+    transition: opacity 0.18s ease;
+  }
+  .history-page .timeline::after,
+  .history-page .story-visual::after {
+    background: var(--paper);
+    mask-image: linear-gradient(black, transparent);
+    transition: background-color 0.45s cubic-bezier(0.35, 0, 0.3, 1);
+  }
+  .in-night .history-page .timeline::after,
+  .in-night .history-page .story-visual::after {
+    transition-duration: 0.78s;
+  }
+}

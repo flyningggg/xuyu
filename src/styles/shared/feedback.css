@@ -1,0 +1,140 @@
+/*
+ * 短反馈只改变颜色和绘制尺寸，不移动相邻控件。
+ * 使用独立的 scale 属性保留卡片与时间轴原有的 transform。
+ */
+:where(button, select, a, summary, input[type='search']) {
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out,
+    border-color 120ms ease-out,
+    box-shadow 120ms ease-out,
+    scale 120ms cubic-bezier(0.22, 0.65, 0.3, 1);
+}
+@media (hover: hover) {
+  :is(.nav-link, .plain-link, .breadcrumbs a, .portrait-action, .story-entry h3 button):hover {
+    color: var(--blue);
+  }
+  :is(.icon-button, .search-toggle, .scale-buttons button, .solar-zoom button, .lunar-filter):enabled:not(
+      [aria-disabled='true']
+    ):hover {
+    background-color: var(--tint);
+    color: var(--blue);
+  }
+  select:enabled:hover {
+    border-color: rgb(84 112 171 / 40%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(button:enabled, summary, .header a, .plain-link, .light-button, .dark-button, .breadcrumbs a):not(
+      [aria-disabled='true'],
+      :disabled,
+      .event,
+      .exhibit
+    ):active {
+    scale: 0.97;
+    transition-duration: 70ms;
+  }
+  /* 点击任意行时不改变时间轴的节点位置。 */
+  .event:not(:disabled):active .node {
+    scale: 0.92;
+  }
+  .event .node,
+  .exhibit,
+  .archive-feature {
+    transition:
+      scale 120ms ease-out,
+      background-color 120ms ease-out,
+      box-shadow 120ms ease-out,
+      border-color 120ms ease-out;
+  }
+  .archive-grid.selecting .exhibit:active {
+    scale: 0.97;
+  }
+  .comparison-data .comparison-reading {
+    translate: 0 calc(var(--reading-lift, 0) * 0.32em);
+  }
+  .comparison-bars div {
+    transition:
+      width 175ms ease-out,
+      background-color 120ms ease;
+  }
+}
+.quick-facts dd,
+.comparison-reading strong,
+.fact-grid strong,
+.light-time output {
+  font-variant-numeric: tabular-nums;
+}
+.comparison-reading strong,
+.fact-grid strong,
+.light-time output {
+  display: inline-block;
+}
+
+/* 指示底色留在同一个滚动容器中，窄屏换行也能准确落在目标下。 */
+[data-track] {
+  position: relative;
+  isolation: isolate;
+}
+[data-track][data-aligned]::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  width: var(--pill-width);
+  height: var(--pill-height);
+  transform: translate3d(var(--pill-x), var(--pill-y), 0);
+  background-color: var(--tint);
+}
+.scale-toggle[data-aligned]::before {
+  background: white;
+  box-shadow: 0 1px 6px #19274514;
+}
+:is(.segment, .era-bar)[data-aligned] > button.on,
+.scale-toggle[data-aligned] > button[aria-pressed='true'] {
+  background: transparent;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-aligned]::before {
+    transition:
+      transform 185ms cubic-bezier(0.2, 0.65, 0.28, 1),
+      width 185ms ease-out,
+      height 185ms ease-out;
+  }
+}
+
+/* 目标空心刻线与原生滑块的实心读数分开，端点内缩半个滑块直径。 */
+.scale-track {
+  position: relative;
+}
+.scale-marker {
+  position: absolute;
+  inset: 0 5px;
+  pointer-events: none;
+}
+.scale-marker i {
+  position: absolute;
+  top: 50%;
+  width: 1px;
+  height: 15px;
+  translate: -50% -50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgb(50 88 220 / 8%);
+}
+@media (forced-colors: active) {
+  [data-aligned] > .on,
+  .scale-toggle [aria-pressed='true'] {
+    outline: 1px solid Highlight;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-track]::before,
+  .comparison-reading,
+  .event .node {
+    transition: none;
+  }
+}

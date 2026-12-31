@@ -1,0 +1,270 @@
+/*
+ * 两种按钮保持相同高度和内边距。
+ * 调整主次关系时只改变前景、背景与描边。
+ */
+.dark-button,
+.light-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  border-radius: 999px;
+  padding: 0 18px;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+.dark-button {
+  background: #11151d;
+  color: white;
+}
+.dark-button:hover:not(:disabled) {
+  background: #273752;
+}
+.light-button {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.35);
+}
+.light-button:hover:not(:disabled) {
+  background: var(--tint);
+  color: var(--blue);
+}
+/*
+ * 正文内的动作使用轻量链接样式。
+ * 为下划线留出空间，避免与相邻文字重叠。
+ */
+.plain-link {
+  color: #203453;
+  padding: 0 0 3px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 29px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #a0acc8;
+  font-size: 0.96rem;
+}
+/*
+ * 页面宽度和左右留白在此统一限制。
+ * 段落实际高度仍由内容决定，便于连续阅读。
+ */
+.page {
+  max-width: 1570px;
+  margin: 0 auto;
+  padding: 35px var(--pad) 36px;
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  min-height: 60px;
+}
+.page :is(h1, .chapter-title) {
+  font-size: clamp(2.45rem, 4.2vw, 4.2rem);
+}
+.page-head :is(h1, .chapter-title) small {
+  vertical-align: middle;
+  font-size: 0.91rem;
+  margin-left: 12px;
+  letter-spacing: 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+/*
+ * 连续阅读时给相邻标题预留过渡距离。
+ * 独立路由的首行不受这组章节间距影响。
+ */
+.continuous-journey [data-chapter]:not(.home) {
+  padding-top: clamp(33px, 5.8vh, 60px);
+  padding-bottom: clamp(34px, 5vh, 56px);
+}
+.opening-sequence {
+  position: relative;
+  isolation: isolate;
+}
+.continuous-journey .opening-sequence .solar-page {
+  padding-top: clamp(10px, 2.5vh, 24px);
+}
+/*
+ * 共享画布在主线容器内绝对定位。
+ * 几何位置由 useJourneyLayout 逐帧写入，文档流仍由各章占位区撑开。
+ */
+.opening-canvas {
+  position: absolute;
+  z-index: 0;
+}
+/*
+ * 章节之间移动时暂停画布命中。
+ * 读者可继续滚动，指针不会误选途经的天体。
+ */
+.opening-canvas.in-flight {
+  pointer-events: none;
+}
+/*
+ * 回到开篇时让临时画面接管同一空间。
+ * 恢复主画面后沿用原来的占位尺寸。
+ */
+.opening-canvas.return-cover {
+  opacity: 0;
+  pointer-events: none;
+}
+.opening-sequence .home-coordinate {
+  z-index: 1;
+  pointer-events: none;
+}
+.opening-sequence .control-dock,
+.opening-sequence .page-head {
+  position: relative;
+  z-index: 1;
+}
+.opening-sequence .home-ruler {
+  position: relative;
+  z-index: 1;
+}
+.opening-sequence .scale-copy,
+.opening-sequence .scale-ruler {
+  position: relative;
+  z-index: 1;
+}
+/*
+ * 镜头拉远时的暂时读数跟随共享画布。
+ * 正式标尺接管后这段内容会从模板中移除。
+ */
+.flight-reading {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: #5a6783;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  letter-spacing: 0.025em;
+}
+.flight-reading span {
+  color: #334b7c;
+  margin-right: 5px;
+}
+.flight-reading b {
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening-sequence .home-ruler:not(:focus-within) {
+    opacity: clamp(0, calc((0.4 - var(--formation)) * 4), 1);
+  }
+  .opening-sequence .home.return-wait :is(.hero-copy, .home-ruler, .home-coordinate) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .home.return-arrival :is(.hero-copy, .home-ruler, .home-coordinate) {
+    animation: home-arrival 360ms ease both;
+  }
+  .opening-sequence .planet-card:not(:focus-within) {
+    opacity: min(clamp(0, calc((var(--formation) - 0.58) * 5), 1), clamp(0, calc(1 - var(--pullback) * 4), 1));
+  }
+  .opening-sequence .control-dock:not(:focus-within) {
+    opacity: clamp(0, calc(1 - var(--pullback) * 3.3), 1);
+  }
+}
+@keyframes home-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/*
+ * 首页向下入口保持独立的可点击范围。
+ * 箭头位于视觉中心，实际目标仍为太阳系链接。
+ */
+.scroll-guide {
+  display: block;
+  width: max-content;
+  margin: 0 auto 16px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.scroll-guide:hover {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/*
+ * 控制坞和档案卡共享半透明背景与描边。
+ * 不支持背景模糊的浏览器使用较高不透明度保持文字可读。
+ */
+.glass {
+  background: rgba(250, 250, 248, 0.72);
+  backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 9px 35px rgba(32, 47, 80, 0.045);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: rgba(250, 250, 248, 0.96);
+  }
+}
+/*
+ * CSS 定义显示面积，实际像素尺寸由画布控制器设置。
+ * 互动版本保留纵向触摸滚动，避免用户进入画面后无法继续阅读。
+ */
+.particle {
+  width: 100%;
+  height: 100%;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+.particle.interactive {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.particle.interactive:active {
+  cursor: grabbing;
+}
+.eyebrow {
+  font-size: 0.88rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+/*
+ * 分段按钮的激活状态和键盘焦点分别处理。
+ * 同一外观可用于行星选择器或档案筛选。
+ */
+.segment {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.segment button,
+.era-bar button {
+  border-radius: 999px;
+  min-height: 38px;
+  padding: 7px 14px;
+  white-space: nowrap;
+  font-size: 0.91rem;
+}
+.segment button:not(.on):not(:disabled):hover,
+.era-bar button:not(.on):not(:disabled):hover {
+  background: rgba(36, 60, 116, 0.06);
+}
+.segment .on,
+.era-bar .on {
+  color: var(--blue);
+  background: var(--tint);
+}
+.filters,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,340 @@
+/*
+ * 坐标标记与辅助线的最终覆盖。
+ * 在共用规则之后调整位置，不改变刻度含义。
+ */
+.home-coordinate {
+  left: auto;
+  right: 85%;
+  white-space: nowrap;
+  top: 45%;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+}
+.home-coordinate::after {
+  width: clamp(12px, 1.7vw, 30px);
+}
+.home-ruler,
+.scale-ruler {
+  position: relative;
+}
+.home-ruler::after,
+.scale-ruler::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 6px;
+  bottom: calc(1.1rem + 16px);
+  background: repeating-linear-gradient(90deg, #55648045 0 1px, transparent 1px 1.25%);
+  pointer-events: none;
+}
+.scale-ruler::after {
+  display: none;
+}
+.ticks {
+  font-size: clamp(0.75rem, 1vw, 0.84rem);
+}
+/*
+ * 导航高亮与键盘焦点是两个独立状态。
+ * 保留焦点轮廓，让键盘访问者看到实际操作位置。
+ */
+.nav-link.active {
+  color: #1d47ae;
+}
+.nav-link:focus-visible,
+.brand:focus-visible {
+  outline-offset: -1px;
+}
+/*
+ * 模态框打开时限制背后正文的滚动。
+ * 关闭后由文档恢复原来的浏览位置。
+ */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.scale-copy p {
+  color: #5f6368;
+  margin: 14px 0 20px;
+}
+.scale-copy h2 {
+  font-size: clamp(2.5rem, 5.2vw, 5.35rem);
+  text-wrap: balance;
+}
+/*
+ * 近景缩放在触控屏上提供独立按钮。
+ * 倍率限制和键盘、滚轮共用控制器逻辑。
+ */
+.solar-zoom {
+  display: flex;
+  position: absolute;
+  top: 5%;
+  left: 2%;
+  z-index: 1;
+  border-radius: 24px;
+  padding: 3px;
+}
+.solar-zoom button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.22rem;
+}
+.solar-zoom button:hover {
+  background: var(--tint);
+  color: var(--blue);
+}
+.solar-controls input {
+  height: 4px;
+}
+.solar-controls .plain-link {
+  min-height: 36px;
+}
+.quick-facts dd {
+  font-variant-numeric: tabular-nums;
+}
+.compare-dock {
+  padding: 7px 8px 7px 14px;
+  gap: 9px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+/*
+ * 比较选择条中的已选项可以单独取消。
+ * 文本与点击区域保持一致，方便确认正在替换哪一侧。
+ */
+.pick-chip {
+  font-size: 0.95rem;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 22px;
+  color: #204197;
+  background: #edf2ff;
+}
+.pick-chip:hover {
+  background: #dae4ff;
+}
+.ratio {
+  max-width: 156px;
+  justify-items: center;
+}
+.ratio strong {
+  white-space: nowrap;
+  font-size: clamp(1.15rem, 2.2vw, 2rem);
+  letter-spacing: -0.045em;
+}
+.comparison-art {
+  height: clamp(220px, 42vh, 490px);
+}
+/*
+ * 比较结论的高度独立于单侧粒子画面。
+ * 更换天体时先淡出旧读数，再显示新数据。
+ */
+.comparison-summary {
+  text-align: center;
+  transition: opacity 0.13s;
+}
+.comparison-summary.changing {
+  opacity: 0;
+}
+/*
+ * 附加观察文字与两侧的数据区域分开。
+ * 窄屏下可自行换行，不参与交换位移动画。
+ */
+.insight {
+  color: var(--ink);
+  font-size: 1.06rem;
+  margin-bottom: 3px;
+}
+.comparison-name {
+  letter-spacing: 0;
+}
+.fact-grid strong {
+  font-size: clamp(1.02rem, 1.87vw, 1.8rem);
+}
+@media (max-width: 1000px) {
+  .home-coordinate {
+    top: 20%;
+    right: 80%;
+  }
+  .scale-feature {
+    grid-template-columns: minmax(245px, 0.6fr) 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .comparison {
+    gap: 10px;
+    padding-top: 54px;
+  }
+  .comparison-art {
+    height: clamp(150px, 44vw, 265px);
+  }
+  .ratio {
+    top: 5px;
+    background: transparent;
+    padding: 0;
+    gap: 3px;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+  .comparison-data strong {
+    font-size: clamp(0.89rem, 3.9vw, 1.15rem);
+  }
+  .comparison-reading {
+    display: grid;
+    font-size: 0.88rem;
+  }
+  .comparison-item {
+    min-width: 0;
+  }
+  .comparison-data {
+    margin: 10px 0;
+  }
+  .comparison-summary {
+    margin-top: 9px;
+  }
+  .comparison-bars {
+    margin-top: 8px;
+  }
+  .pair-select select {
+    padding-left: 10px;
+    padding-right: 24px;
+    font-size: 0.92rem;
+  }
+  .compare-page .segment button {
+    padding: 6px 10px;
+  }
+  .scale-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scale-art {
+    height: clamp(240px, 35vh, 330px);
+  }
+  .detail-copy,
+  .fact-grid {
+    min-width: 0;
+  }
+  .fact-grid {
+    gap: 0 10px;
+  }
+  .fact-grid strong {
+    font-size: clamp(0.94rem, 4.4vw, 1.35rem);
+  }
+  .detail-copy .actions {
+    gap: 9px;
+  }
+  .home-coordinate {
+    right: 75%;
+    top: 13%;
+  }
+  .solar-zoom {
+    left: 0;
+    top: 0;
+  }
+  .solar-controls input {
+    height: 22px;
+  }
+}
+@media (max-width: 650px) {
+  .solar-view,
+  .scale-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-coordinate {
+    right: 69%;
+    top: 8%;
+  }
+  .home-ruler {
+    padding: 0;
+  }
+  .home-ruler::after {
+    left: 0;
+    right: 0;
+  }
+  .scale-ruler {
+    padding: 0;
+  }
+  .scale-ruler .ticks span:nth-child(even):not(:last-child) {
+    visibility: hidden;
+  }
+  .scale-ruler .ticks {
+    font-size: 0.73rem;
+  }
+  .archive-stage-head h2 {
+    font-size: clamp(1.88rem, 8vw, 2.45rem);
+  }
+  .archive-stage-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+  .archive-stage-head > div {
+    display: contents;
+  }
+  .archive-stage-head p {
+    grid-area: 2/1/3/-1;
+    margin: 0;
+  }
+  .compare-dock {
+    border-radius: 23px;
+    gap: 4px;
+    padding: 6px;
+  }
+  .compare-dock button {
+    font-size: 0.85rem;
+    padding: 0 8px;
+  }
+  .archive-filters {
+    gap: 0;
+  }
+  .archive-filters button {
+    padding: 6px 12px;
+  }
+  .detail-modes button {
+    padding: 7px 10px;
+  }
+  .filters {
+    gap: 7px;
+  }
+  .solar-page .actions button {
+    min-height: 38px;
+  }
+}
+@media (max-width: 380px) {
+  .page {
+    padding-inline: 16px;
+  }
+  .scale-ruler .ticks {
+    font-size: 0.68rem;
+  }
+  .filters input {
+    width: 139px;
+  }
+  .pair-select {
+    grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+  }
+  .pair-select select {
+    font-size: 0.82rem;
+    padding-left: 7px;
+  }
+  .compare-page .segment {
+    gap: 2px;
+  }
+  .archive-filters button {
+    padding: 6px 9px;
+  }
+  .detail-modes button {
+    padding: 7px 6px;
+  }
+}
+/* 低动效偏好同时降低毛玻璃的渲染开销。 */
+@media (prefers-reduced-motion: reduce) {
+  .glass {
+    backdrop-filter: none;
+    background: rgba(250, 250, 248, 0.96);
+  }
+  .exhibit:hover .exhibit-image {
+    transform: none;
+  }
+}

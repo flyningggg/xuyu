@@ -1,0 +1,292 @@
+/* 剖切面与文字使用同色标记，按钮同时保留文本和明确的选中状态。 */
+/*
+ * 地球内部结构的可操作图例。
+ * 每种颜色都配有文字标签，当前层通过按钮状态表示。
+ */
+.strata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 17px 0 10px;
+}
+.strata button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 20px;
+  padding: 9px 11px;
+  font-size: 0.92rem;
+}
+.strata i {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+}
+.strata button:hover,
+.strata button[aria-pressed='true'] {
+  background: #e9eff9;
+  color: #173261;
+}
+/*
+ * 选中的地层说明独立排版。
+ * 在小屏上为较长的说明保留自然换行空间。
+ */
+.strata-note {
+  min-height: 5.2em;
+}
+.story-entry[tabindex='-1']:focus-visible {
+  outline: none;
+}
+main :is(input, button, summary, .plain-link) {
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+@media (max-width: 650px) {
+  .solar-page .planet-select {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: safe center;
+    scrollbar-width: thin;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-inline: contain;
+  }
+  .solar-page .planet-select button {
+    scroll-snap-align: center;
+    flex: none;
+    padding: 6px 12px;
+  }
+  .solar-controls {
+    gap: 5px;
+  }
+  .solar-controls .icon-button {
+    height: 34px;
+    min-width: 34px;
+    width: 34px;
+  }
+  .solar-controls .plain-link {
+    padding: 0 4px;
+  }
+  .planet-card .quick-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 6px 0 10px;
+  }
+  .planet-card .quick-facts div {
+    display: grid;
+    gap: 4px;
+    border-bottom: none;
+    align-content: start;
+    padding: 4px 0;
+  }
+  .quick-facts dd {
+    text-align: left;
+  }
+  .planet-card .eyebrow {
+    text-align: right;
+  }
+  .control-dock {
+    border-radius: 23px;
+  }
+  .solar-art {
+    height: clamp(212px, 34svh, 300px);
+  }
+  .home-hero,
+  .home-art,
+  .hero-copy {
+    min-width: 0;
+  }
+  .home-art {
+    height: clamp(225px, 38svh, 370px);
+  }
+}
+@media (max-width: 380px) {
+  .planet-card .quick-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .strata button {
+    padding: 8px 6px;
+    gap: 5px;
+  }
+  .signal .pulse {
+    display: none;
+  }
+  .comparison-data strong {
+    font-size: 0.87rem;
+  }
+  .solar-controls label {
+    display: none;
+  }
+  .archive-stage {
+    height: auto;
+    min-height: var(--gallery-height);
+  }
+}
+/* 略宽的手机可一次显示九个天体。更窄时保留可横滑的触摸区域。 */
+@media (min-width: 510px) and (max-width: 650px) {
+  .solar-page .planet-select {
+    gap: 1px;
+  }
+  .solar-page .planet-select button {
+    font-size: 0.88rem;
+    padding: 6px 6px;
+  }
+}
+@media (max-width: 509px) {
+  .solar-page .planet-select {
+    scrollbar-width: none;
+  }
+  .solar-page .planet-select::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*
+ * 重力实验在双栏数据之外增加共同的演示区域。
+ * 面板宽度仍遵循常规比较布局。
+ */
+.gravity .comparison-art {
+  height: clamp(94px, 16vh, 180px);
+}
+.gravity .comparison-data {
+  margin: 8px 0;
+}
+.gravity .ratio {
+  top: 21%;
+}
+.gravity .comparison-bars {
+  margin-top: 7px;
+}
+.gravity .comparison-reading strong {
+  font-size: 1.25rem;
+}
+@media (max-width: 760px) {
+  .gravity .ratio {
+    top: 2px;
+  }
+  .gravity .comparison-reading strong {
+    font-size: 1rem;
+  }
+}
+/*
+ * 示意比例与真实比例通过按钮状态区分。
+ * 较窄屏幕上允许标题与切换按钮重新排布。
+ */
+.scale-toggle {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 14px;
+  vertical-align: middle;
+  background: #e8eaf05e;
+  border-radius: 30px;
+  padding: 3px;
+  letter-spacing: normal;
+}
+.scale-toggle button {
+  font-size: 0.87rem;
+  border-radius: 24px;
+  padding: 6px 11px;
+  color: #536076;
+  white-space: nowrap;
+}
+.scale-toggle button[aria-pressed='true'] {
+  background: #fff;
+  color: #2451b2;
+  box-shadow: 0 1px 6px #19274514;
+}
+.scale-toggle button:hover {
+  color: #2546b6;
+}
+@media (max-width: 760px) {
+  .solar-page .page-head {
+    gap: 6px;
+  }
+  .scale-toggle {
+    margin-left: 6px;
+  }
+  .scale-toggle button {
+    font-size: 0.8rem;
+    padding: 6px;
+  }
+}
+@media (max-width: 495px) {
+  .solar-page .page-head:has(.scale-toggle) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .solar-page .page-head:has(.scale-toggle) .chapter-title {
+    display: contents;
+  }
+  .solar-page .page-head:has(.scale-toggle) .scale-toggle {
+    grid-area: 2/1/3/-1;
+    justify-self: start;
+    margin-left: 0;
+  }
+  .scale-toggle button {
+    padding: 6px 13px;
+  }
+}
+/*
+ * 光行时的行星选择和结果保持相邻。
+ * 读数由原生输出元素承载，供辅助技术读取。
+ */
+.light-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  flex-wrap: wrap;
+}
+.light-time select {
+  min-height: 36px;
+  font-size: 0.92rem;
+}
+.light-time output {
+  font-variant-numeric: tabular-nums;
+  color: #214990;
+}
+
+/* 随原有画面一起移入、退场，保持画布与所有点击层的坐标不变。 */
+.solar-page,
+.scale-page,
+.history-page {
+  position: relative;
+}
+/*
+ * 两章的背景提示层只负责空间层次。
+ * 主画布的尺寸仍由实际占位区提供。
+ */
+.solar-page::before,
+.scale-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.solar-page::before {
+  background: radial-gradient(ellipse 48% 48% at 40% 48%, #f8c57638, #ffe8c420 58%, transparent 100%);
+  opacity: calc(var(--formation) * (1 - var(--pullback)));
+}
+.scale-page::before {
+  background: radial-gradient(ellipse 65% 55% at 61% 51%, #d4e6ff, #e4edff9e 59%, transparent 100%);
+  opacity: var(--distance-tone);
+}
+.continuous-journey {
+  isolation: isolate;
+}
+/* 时间轴和固定画布使用同一张纸色，窄屏上不露出画布边缘。 */
+@media (max-width: 720px) {
+  body {
+    overflow-x: clip;
+  }
+}
+@media (max-width: 650px) {
+  .solar-page::before {
+    background: radial-gradient(ellipse 57% 35% at 50% 33%, #f6c16b36, transparent);
+  }
+  .scale-page::before {
+    background: radial-gradient(ellipse 72% 49% at 50% 55%, #d1e4ff, transparent);
+  }
+}

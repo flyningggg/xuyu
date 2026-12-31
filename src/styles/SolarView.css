@@ -1,0 +1,116 @@
+/*
+ * 轨道画面与右侧资料卡共享同一个空间。
+ * 控制坞在展示区内定位，轨道可以在其下方保持连续。
+ */
+.solar-view {
+  display: grid;
+  position: relative;
+  grid-template-columns: 1fr 252px;
+  gap: 20px;
+  align-items: center;
+}
+/* 轨道允许向页面边距内延伸，负边距随全局留白一起缩放。 */
+.solar-art {
+  height: clamp(410px, 59vh, 650px);
+  margin-left: calc(var(--pad) * -0.36);
+}
+/*
+ * 选中天体的资料独立于主画布绘制。
+ * 图形与数值共享卡片宽度，避免压缩时互相遮挡。
+ */
+.planet-card {
+  border-radius: 26px;
+  padding: 20px 22px 23px;
+  z-index: 1;
+}
+/* 缩略画布预留固定高度，异步加载纹理时下方数值保持原位。 */
+.planet-thumb {
+  height: 122px;
+}
+.planet-card h2 {
+  font-size: 2rem;
+  margin: 0 0 6px;
+}
+/*
+ * 每项物理量保留字段名与单位。
+ * 数值沿相同的右边缘对齐，切换天体时容易对照。
+ */
+.quick-facts {
+  margin: 10px 0 18px;
+}
+/* 同一行两端分别放属性名和值，单位和数字留在同一侧。 */
+.quick-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.87rem;
+}
+.quick-facts dt {
+  color: var(--muted);
+}
+/* 右对齐使数值位数变化时单位一侧保持稳定。 */
+.quick-facts dd {
+  font-family: ui-monospace, monospace;
+  text-align: right;
+}
+/*
+ * 将天体选择和公转控制收在同一容器。
+ * 两组动作保持独立排列，避免更换倍速时移动选择器。
+ */
+.control-dock {
+  width: max-content;
+  max-width: 100%;
+  border-radius: 28px;
+  margin: 10px auto 0;
+  padding: 10px 15px;
+}
+/*
+ * 行星按钮以原始轨道次序排列。
+ * 小屏时可横向浏览，由选中项监听器负责居中。
+ */
+/* 桌面端整组行星居中，窄屏横向滚动规则在共享的可访问性样式中。 */
+.planet-select {
+  justify-content: center;
+}
+/*
+ * 时间控制和复位操作共用同一行。
+ * 数值和滑块的宽度受控，让切换倍速不挤压相邻按钮。
+ */
+.solar-controls {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+/* 短标签整段保留，时间滑块承担控制区剩余宽度的变化。 */
+.solar-controls label,
+.solar-controls button {
+  white-space: nowrap;
+}
+/* 保留一段可拖动的最小轨道，防止旁边选择框把滑块完全挤没。 */
+.solar-controls input {
+  min-width: 42px;
+}
+.solar-controls select {
+  min-height: 32px;
+  font-size: 0.81rem;
+  padding-left: 11px;
+}
+/* 在弹性容器里固定最小宽度，防止圆形按钮在换行前被挤成椭圆。 */
+.icon-button {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  height: 36px;
+  width: 36px;
+  min-width: 36px;
+  font-weight: 600;
+}
+.icon-button:hover {
+  background: var(--tint);
+}
